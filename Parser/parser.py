@@ -86,7 +86,7 @@ class Parser(ExpressionParserMixin):
     # Convert a token into a leaf node
     def token_node(self, token):
         lexeme, token_type, line, column = token
-        return Node(f"{token_type}: {lexeme}", [])
+        return Node(f"{token_type}: {lexeme}", [], token)
 
     # ==========================================
     # Program and Class Declarations
@@ -109,9 +109,7 @@ class Parser(ExpressionParserMixin):
             if self.position == old_position:
                 self.advance()
         if not children and not self.errors:
-                        self.add_error(
-                        "Program must contain at least one class declaration"
-                    )   
+            self.add_error("Program must contain at least one class declaration")
 
         return self.make_node("Program", children)
 
@@ -147,7 +145,7 @@ class Parser(ExpressionParserMixin):
     def parse_member_list(self):
         children = []
 
-        while not self.check("RCUR") and not self.check("EOF"):
+        while not self.check("RCUR") and not self.check("EOF") and not self.check("CLASS"):
             old_position = self.position
 
             member = self.parse_member()
@@ -171,14 +169,14 @@ class Parser(ExpressionParserMixin):
 
         # Void can only be used as a method return type
         if self.check("VOID"):
-            children.append(self.token_node(self.advance()))
+            children.append(self.make_node("ReturnType", [self.token_node(self.advance())]))
 
             name = self.parse_method_name()
 
             if name is None:
                 return self.make_node("InvalidMethodDecl", children)
 
-            children.append(name)
+            children.append(self.make_node("MethodName", [name]))
             children.append(self.parse_method_tail())
 
             return self.make_node("MethodDecl", children)
@@ -208,6 +206,8 @@ class Parser(ExpressionParserMixin):
 
         # Method declaration
         if self.check("LPAR"):
+            children[1] = self.make_node("ReturnType", [children[1]])
+            children[2] = self.make_node("MethodName", [children[2]])
             children.append(self.parse_method_tail())
             return self.make_node("MethodDecl", children)
 
@@ -248,7 +248,14 @@ class Parser(ExpressionParserMixin):
         }
 
         if self.current_token()[1] in valid_types:
-            return self.token_node(self.advance())
+            children = [self.token_node(self.advance())]
+            while self.check("LSQU"):
+                children.append(self.token_node(self.advance()))
+                end = self.expect("RSQU", "Expected ']' in array type")
+                if not end:
+                    break
+                children.append(self.token_node(end))
+            return self.make_node("Type", children)
 
         self.add_error("Expected a valid data type")
         return None
@@ -302,6 +309,9 @@ class Parser(ExpressionParserMixin):
 
             if comma:
                 children.append(self.token_node(comma))
+                if self.check("RPAR"):
+                    self.add_error("Expected parameter after ','")
+                    break
             else:
                 break
 
@@ -577,6 +587,8 @@ class Parser(ExpressionParserMixin):
             children.append(expression)
 
             if self.check("ASSIGN"):
+                if not self.is_assignable(expression):
+                    self.add_error("Expected assignable target before '='")
                 token = self.advance()
                 children.append(self.token_node(token))
                 children.append(self.parse_expression())
@@ -592,6 +604,8 @@ class Parser(ExpressionParserMixin):
         children.append(expression)
 
         if self.check("ASSIGN"):
+            if not self.is_assignable(expression):
+                self.add_error("Expected assignable target before '='")
             token = self.advance()
             children.append(self.token_node(token))
             children.append(self.parse_expression())
@@ -616,11 +630,11 @@ class Parser(ExpressionParserMixin):
             return True
 
         # Custom type: Student student
-        if (
-            self.check("IDENTIFIER")
-            and self.peek_token()[1] == "IDENTIFIER"
-        ):
-            return True
+        if self.check("IDENTIFIER"):
+            offset = 1
+            while self.peek_token(offset)[1] == "LSQU" and self.peek_token(offset + 1)[1] == "RSQU":
+                offset += 2
+            return self.peek_token(offset)[1] == "IDENTIFIER"
 
         return False
 
@@ -694,6 +708,8 @@ class Parser(ExpressionParserMixin):
         children.append(expression)
 
         if self.check("ASSIGN"):
+            if not self.is_assignable(expression):
+                self.add_error("Expected assignable target before '='")
             token = self.advance()
             children.append(self.token_node(token))
 

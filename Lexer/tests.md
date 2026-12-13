@@ -1,6 +1,6 @@
 # test 1
 int 1name = 5;
-int total-marks = 10;
+int total-marks = 10; // lexical subtraction; invalid declaration in Phase 02
 int student@id = 20;
 
 # test 2 comments , string 

@@ -1,46 +1,4 @@
-
-import sys
-import types
 import unittest
-
-
-# Temporary mock for Member 2 files
-parse_tree_mock = types.ModuleType("Parser.parse_tree")
-
-
-class Node:
-    def __init__(self, name, children=None):
-        self.name = name
-        self.children = children or []
-
-    def __repr__(self):
-        return f"Node({self.name!r}, {self.children!r})"
-
-
-parse_tree_mock.Node = Node
-sys.modules["Parser.parse_tree"] = parse_tree_mock
-
-
-expressions_mock = types.ModuleType("Parser.expressions")
-
-
-class ExpressionParserMixin:
-    def parse_expression(self):
-        token = self.current_token()
-
-        if token and token[1] in {
-            "IDENTIFIER", "NUMBER", "STRING", "BOOLEAN"
-        }:
-            return self.token_node(self.advance())
-
-        self.add_error("Expected expression")
-        return self.make_node("Expression", [])
-
-
-expressions_mock.ExpressionParserMixin = ExpressionParserMixin
-sys.modules["Parser.expressions"] = expressions_mock
-
-
 from Parser.parser import Parser
 
 

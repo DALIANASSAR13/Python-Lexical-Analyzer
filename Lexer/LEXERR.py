@@ -184,10 +184,10 @@ def tokenize(source_code):
         if is_word_start(char):
             j = read_word(source_code, i)
 
-            # Names like total-marks or student@id are invalid identifiers
+            # An embedded @ is invalid; a hyphen is the subtraction operator.
             if (
                 j + 1 < n
-                and source_code[j] in "-@"
+                and source_code[j] == "@"
                 and is_word_start(source_code[j + 1])
             ):
                 k = read_word(source_code, j + 1)
