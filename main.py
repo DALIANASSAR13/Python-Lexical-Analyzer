@@ -56,6 +56,7 @@ def main():
         print(f'Semantic analysis failed: {len(result.errors)} error(s).')
         return 1
     print('Semantic Analysis Successful.')
+
     return 0
 
 
