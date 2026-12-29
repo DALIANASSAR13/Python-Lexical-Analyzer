@@ -36,7 +36,7 @@ int x = 10 @ 5;
 1name = 5;
 9abc3 = 2;
 12_x = 1;
-total-marks = 3;
+total-marks = 3; // tokenized as subtraction; invalid assignment target in Phase 02
 student@id = 4;
 
 // ===== Test 6: unclosed string =====

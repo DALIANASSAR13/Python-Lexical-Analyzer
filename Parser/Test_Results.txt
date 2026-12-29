@@ -1,0 +1,33 @@
+test_arrays_and_calls (Parser.test_integration.IntegrationTests.test_arrays_and_calls) ... ok
+test_dangling_else (Parser.test_integration.IntegrationTests.test_dangling_else) ... ok
+test_full_valid_file (Parser.test_integration.IntegrationTests.test_full_valid_file) ... ok
+test_invalid_assignments (Parser.test_integration.IntegrationTests.test_invalid_assignments) ... ok
+test_invalid_expression_and_recovery (Parser.test_integration.IntegrationTests.test_invalid_expression_and_recovery) ... ok
+test_left_associativity (Parser.test_integration.IntegrationTests.test_left_associativity) ... ok
+test_lexical_errors_do_not_crash (Parser.test_integration.IntegrationTests.test_lexical_errors_do_not_crash) ... ok
+test_missing_brace (Parser.test_integration.IntegrationTests.test_missing_brace) ... ok
+test_multiple_syntax_errors_and_recovery (Parser.test_integration.IntegrationTests.test_multiple_syntax_errors_and_recovery) ... ok
+test_no_space_subtraction (Parser.test_integration.IntegrationTests.test_no_space_subtraction) ... ok
+test_panic_mode (Parser.test_integration.IntegrationTests.test_panic_mode) ... ok
+test_precedence_and_positions (Parser.test_integration.IntegrationTests.test_precedence_and_positions) ... ok
+test_trailing_comma (Parser.test_integration.IntegrationTests.test_trailing_comma) ... ok
+test_assignment_statement (Parser.test_parser.ParserTests.test_assignment_statement) ... ok
+test_empty_class (Parser.test_parser.ParserTests.test_empty_class) ... ok
+test_empty_program (Parser.test_parser.ParserTests.test_empty_program) ... ok
+test_field_declaration (Parser.test_parser.ParserTests.test_field_declaration) ... ok
+test_field_initialization (Parser.test_parser.ParserTests.test_field_initialization) ... ok
+test_for_statement (Parser.test_parser.ParserTests.test_for_statement) ... ok
+test_if_statement (Parser.test_parser.ParserTests.test_if_statement) ... ok
+test_method_declaration (Parser.test_parser.ParserTests.test_method_declaration) ... ok
+test_method_with_parameters (Parser.test_parser.ParserTests.test_method_with_parameters) ... ok
+test_missing_semicolon (Parser.test_parser.ParserTests.test_missing_semicolon) ... ok
+test_nested_blocks (Parser.test_parser.ParserTests.test_nested_blocks) ... ok
+test_nested_if_else (Parser.test_parser.ParserTests.test_nested_if_else) ... ok
+test_return_with_expression (Parser.test_parser.ParserTests.test_return_with_expression) ... ok
+test_variable_declaration (Parser.test_parser.ParserTests.test_variable_declaration) ... ok
+test_while_statement (Parser.test_parser.ParserTests.test_while_statement) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.010s
+
+OK
